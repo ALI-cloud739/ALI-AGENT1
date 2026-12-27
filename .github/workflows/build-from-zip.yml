@@ -1,3 +1,21 @@
+        
+name: Build ALI AGENT Unified APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check project archive
         run: test -f ALI_AGENT_UNIFIED_1.0.1.zip
 
       - name: Extract unified project
@@ -12,7 +30,7 @@
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android platform and build tools
+      - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Set up Gradle
@@ -31,3 +49,4 @@
           path: extracted/ALI_AGENT_UNIFIED/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
